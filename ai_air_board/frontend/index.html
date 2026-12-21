@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirBoard AI | Virtual Drawing Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header glass">
+            <div class="brand">
+                <div class="logo">✋</div>
+                <div>
+                    <h1>AirBoard <span>AI</span></h1>
+                    <p>AI Powered Virtual Drawing Studio</p>
+                </div>
+            </div>
+
+            <div class="views">
+                <button class="view-btn active" data-view="split">◫ Split</button>
+                <button class="view-btn" data-view="camera">📷 Camera</button>
+                <button class="view-btn" data-view="board">🎨 Board</button>
+            </div>
+
+            <div class="header-right">
+                <div class="pill">
+                    <span class="dot" id="connectionDot"></span>
+                    <span id="connectionText">Connecting...</span>
+                </div>
+                <button class="icon-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+            </div>
+        </header>
+
+        <main class="stage" id="stage" data-view="split">
+            <section class="screen camera-screen glass">
+                <div class="screen-head">
+                    <h3>📷 Live Camera</h3>
+                    <span class="badge live"><i></i>LIVE</span>
+                </div>
+                <div class="feed">
+                    <img id="cameraFeed" src="/api/camera-feed" alt="Live webcam feed">
+                </div>
+                <div class="screen-foot">
+                    <div class="hand">
+                        <span class="dot" id="handIndicator"></span>
+                        <span id="handStatus">Waiting for hand...</span>
+                    </div>
+                    <div>Gesture <strong id="gestureStatus">IDLE</strong></div>
+                </div>
+            </section>
+
+            <section class="screen board-screen glass">
+                <div class="screen-head">
+                    <h3>🎨 Drawing Board</h3>
+                    <span class="badge">900 × 675</span>
+                </div>
+                <div class="feed">
+                    <img id="boardFeed" src="/api/board-feed" alt="Drawing board">
+                </div>
+                <div class="screen-foot">
+                    <div>Tool <strong id="toolStatus">DRAW</strong></div>
+                    <div class="current-color">Color <span id="colorPreview"></span></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="dock glass">
+            <div class="group">
+                <label>Tools</label>
+                <div class="row">
+                    <button class="btn tool active" id="drawButton" onclick="selectTool('draw')">🖌️ Draw</button>
+                    <button class="btn tool" id="eraseButton" onclick="selectTool('erase')">🧽 Eraser</button>
+                </div>
+            </div>
+
+            <div class="group">
+                <label>Colors</label>
+                <div class="row colors">
+                    <button class="color selected" style="--c:#ffffff" data-color="#ffffff" aria-label="White"></button>
+                    <button class="color" style="--c:#ff4757" data-color="#ff4757" aria-label="Red"></button>
+                    <button class="color" style="--c:#ffa502" data-color="#ffa502" aria-label="Orange"></button>
+                    <button class="color" style="--c:#2ed573" data-color="#2ed573" aria-label="Green"></button>
+                    <button class="color" style="--c:#1e90ff" data-color="#1e90ff" aria-label="Blue"></button>
+                    <button class="color" style="--c:#a55eea" data-color="#a55eea" aria-label="Purple"></button>
+                    <button class="color" style="--c:#ff6b81" data-color="#ff6b81" aria-label="Pink"></button>
+                    <button class="color" style="--c:#00cec9" data-color="#00cec9" aria-label="Cyan"></button>
+                    <input type="color" id="customColor" value="#ffffff" title="Custom color">
+                </div>
+            </div>
+
+            <div class="group">
+                <label>Actions</label>
+                <div class="row">
+                    <button class="btn" onclick="undoDrawing()">↶ Undo</button>
+                    <button class="btn danger" onclick="clearCanvas()">🗑️ Clear</button>
+                    <button class="btn primary" onclick="saveDrawing()">💾 Save</button>
+                </div>
+            </div>
+
+            <div class="group">
+                <label>Gestures</label>
+                <div class="row gestures">
+                    <span data-gesture="draw" title="Index up, middle down">☝️ Draw</span>
+                    <span data-gesture="erase" title="Index, middle, ring and pinky up">🖐️ Erase</span>
+                    <span data-gesture="idle" title="Fingers down">✊ Idle</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
